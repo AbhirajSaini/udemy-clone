@@ -1,0 +1,2400 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+  
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <!-- Custom CSS -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* Explore Dropdown */
+.explore-container {
+    position: static; /* Fixed navbar shift issue */
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .explore-container {
+        display: block;
+    }
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 0.625rem 1.25rem;
+    background-color: #f0f0f0;
+    color: #1c1d1f;
+    font-size: 0.875rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 15; /* Ensure button stays above */
+}
+
+.explore-btn:hover {
+    background-color: #a435f0;
+    color: white;
+}
+
+.dropdown {
+    position: absolute;
+    top: 75px;
+    left: 100px;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    display: none;
+    z-index: 14; /* Below button but above navbar */
+    /* padding: 0.625rem; */
+}
+
+.explore-container:hover .dropdown {
+    display: block;
+}
+
+/* Ensure Navbar Stays in Place */
+.navbar {
+    position: relative;
+    z-index: 10; /* Lower than dropdown */
+}
+
+.dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.dropdown-item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.625rem;
+    color: #1c1d1f;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: #e0e0e0;
+}
+
+.dropdown-item i {
+    margin-left: 0.625rem;
+    font-size: 0.75rem;
+}
+
+/* Sub-dropdown positioning */
+.sub-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    width: 200px;
+    display: none;
+    padding: 0.3125rem;
+    z-index: 15; /* Ensure sub-dropdown stays visible */
+}
+
+.dropdown-item:hover .sub-dropdown {
+    display: block;
+}
+
+.nested-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    width: 200px;
+    display: none;
+    padding: 0.3125rem;
+    z-index: 16; /* Keep it above other elements */
+}
+
+.sub-dropdown-item:hover .nested-dropdown {
+    display: block;
+}
+
+.sub-dropdown a,
+.nested-dropdown a {
+    display: block;
+    padding: 0.5rem;
+    color: #1c1d1f;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.sub-dropdown a:hover,
+.nested-dropdown a:hover {
+    background-color: #e0e0e0;
+}
+
+.sub-dropdown-item {
+    position: relative;
+}
+
+    </style>
+
+
+</head>
+<body>
+<div class="main">
+ <!-- Main Navbar -->
+ <style>
+    .category-link.active {
+        color: #6B46C1;
+        /* border-left: none !important; */
+    }
+    
+  
+</style>
+ <nav class="navbar">
+    <div class="container" >
+        <div class="navbar-content">
+            <!-- Logo -->
+            <a href="index.html" class="logo">Udemy</a>
+            
+            <!-- Explore Dropdown (visible on desktop) -->
+            <div class="explore-container">
+                <a href="#" class="explore-btn">Explore</a>
+                <div class="dropdown">
+                    <div class="dropdown-list">
+                        <div class="dropdown-item">
+                            Development <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Web Development <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Frontend</a>
+                                        <a href="#">Backend</a>
+                                        <a href="#">Full Stack</a>
+                                    </div>
+                                </div>
+                                <div class="sub-dropdown-item">
+                                    <a href="#">App Development <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Android</a>
+                                        <a href="#">iOS</a>
+                                        <a href="#">Cross-Platform</a>
+                                    </div>
+                                </div>
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Software Engineering <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Testing</a>
+                                        <a href="#">Algorithms</a>
+                                        <a href="#">Data Structures</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            Business <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Entrepreneurship <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Startups</a>
+                                        <a href="#">Investment</a>
+                                    </div>
+                                </div>
+                                <a href="#">Management</a>
+                                <a href="#">Marketing</a>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            Finance & Accounting <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Investing <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Stock Market</a>
+                                        <a href="#">Crypto</a>
+                                    </div>
+                                </div>
+                                <a href="#">Financial Analysis</a>
+                                <a href="#">Taxation</a>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            IT & Software <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <a href="#">Networking</a>
+                                <a href="#">Cyber Security</a>
+                                <a href="#">Cloud Computing</a>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            Marketing <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <a href="#">SEO</a>
+                                <a href="#">Social Media</a>
+                                <a href="#">Content Marketing</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search for anything">
+                </div>
+            </div>
+            
+            <!-- Mobile Toggle Button -->
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Desktop Nav Links -->
+            <div class="nav-links">
+                <a href="Plans.html" class="nav-linkk">Plans & Pricing</a>
+                <a href="Udemy-Business.html" class="nav-linkk">Udemy Business</a>
+                <a href="" class="nav-link">Teach on Udemy</a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+                
+                <!-- Auth Buttons -->
+                <a href="#" class="btn btn-outline">Log in</a>
+                <a href="#" class="btn btn-primary">Sign up</a>
+                
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="language-btn">
+                        <i class="fas fa-globe"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (hidden by default) -->
+        <div class="mobile-menu">
+            <!-- Mobile Search -->
+            <div class="mobile-search">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search for anything">
+                </div>
+            </div>
+            
+            <!-- Mobile Nav Links -->
+            <div class="mobile-nav-links">
+                <a href="Login.html" class="mobile-nav-link">Log in</a>
+                <a href="Sign.html" class="mobile-nav-link">Sign up</a>
+                <a href="Plans.html" class="mobile-nav-link">Plans & Pricing</a>
+                <a href="Udemy-Business.html" class="mobile-nav-link">Udemy Business</a>
+                <a href="#" class="mobile-nav-link">Teach on Udemy</a>
+                <a href="#" class="mobile-nav-link">Shopping Cart</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="bg-gray-900 text-white font-inter pt-28" >
+      <div class="max-w-5xl mx-auto p-4">
+        <div class="flex flex-col md:flex-row">
+          <div class="flex-1">
+            <div class="text-sm text-gray-400 mb-3">
+              Office Productivity &gt; Other Office Productivity &gt; ChatGPT
+            </div>
+            <h1 class="text-3xl font-bold mb-3 text-purple-700">
+              ChatGPT Complete Guide: Learn Generative AI, ChatGPT &amp; More
+            </h1>
+            <p class="text-lg mb-3">
+              25+ Generative AI Tools to 10x Business, Productivity, Creativity |
+              Prompt Engineering, ChatGPT, Custom GPTs, Midjourney
+            </p>
+            <div class="flex items-center mb-3">
+              <span
+                class="bg-green-600 text-white text-xs font-semibold px-2 py-1 rounded"
+              >
+                Bestseller
+              </span>
+            </div>
+            <div class="text-sm text-gray-400 mb-3">
+              Created by Julian Melanson, Benza Maman, Leap Year Learning
+            </div>
+            <div class="flex items-center text-sm text-gray-400 mb-3">
+              <i class="fas fa-sync-alt mr-1"> </i>
+              Last updated 2/2025
+              <i class="fas fa-globe ml-4 mr-1"> </i>
+              English
+              <i class="fas fa-closed-captioning ml-4 mr-1"> </i>
+              English [CC], Arabic [Auto], 21 more
+            </div>
+
+
+            <div class="flex items-start border rounded-lg p-4 max-w-2xl ">
+                <div class="flex flex-col items-center bg-purple-600 text-white p-4 rounded-l-lg">
+                    <i class="fas fa-cog text-2xl"></i>
+                    <span class="mt-2 font-bold text-lg">Premium</span>
+                </div>
+                <div class="flex-1 p-4 max-w-xs">
+                    <p class="text-sm">Access this top-rated course, plus 12,000+ more top-rated courses, with a Udemy plan. <a href="#" class="text-purple-600 font-bold">See Plans & Pricing</a></p>
+                </div>
+                <div class="flex items-center border-l px-4">
+                    <div class="text-center">
+                        <div class="text-lg font-bold">4.5</div>
+                        <div class="text-yellow-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <a href="#" class="text-sm text-gray-600">44,306 ratings</a>
+                    </div>
+                </div>
+                <div class="flex items-center border-l px-4">
+                    <div class="text-center">
+                        <i class="fas fa-users text-2xl text-gray-600"></i>
+                        <div class="text-lg font-bold">251,630</div>
+                        <div class="text-sm text-gray-600">learners</div>
+                    </div>
+                </div>
+            </div>
+    
+
+
+            
+          </div>
+          
+          <div class="w-full md:w-1/3 md:ml-4 mt-4 md:mt-0">
+            <div class="bg-gray-800 p-4 rounded-lg">
+              <img
+                alt="Course preview image showing two instructors and the ChatGPT logo"
+                class="w-full rounded mb-4"
+                height="200"
+                src="https://placehold.co/300x200"
+                width="300"
+              />
+              <div class="flex justify-between mb-4">
+                <button class="text-white font-semibold">Personal</button>
+                <button class="text-gray-400">Teams</button>
+              </div>
+              <div class="text-sm text-gray-400 mb-4">
+                <p>This Premium course is included in plans</p>
+                <p>Subscribe to Udemy's top courses</p>
+                <p>
+                  Get this course, plus 12,000+ of our top-rated courses, with
+                  Personal Plan...
+                  <a class="text-blue-400" href="#"> Learn more </a>
+                </p>
+              </div>
+              <button
+                class="bg-purple-600 text-white font-semibold py-2 px-4 rounded w-full"
+              >
+                Start subscription
+              </button>
+            </div>
+          </div>
+        </div>
+       
+
+        
+
+
+
+
+        <!-- ---------
+                   <div class="fixed-container">
+            <div class="bg-white text-gray-900">
+
+          <div class="bg-white text-gray-900">
+            <div class="max-w-sm mx-auto p-4">
+                <div class="relative">
+                    <img alt="Course preview image" class="w-full h-auto" height="200" src="https://storage.googleapis.com/a1aa/image/o1lSTnZMG40o6U92qJMwKjjeXEzZOTiBjTQfo1ATj6w.jpg" width="400"/>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <button class="bg-white text-black rounded-full p-2">
+                            <i class="fas fa-play text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="flex justify-between border-b">
+                        <button id="personal-button" class="py-2 px-4 text-purple-600 border-b-2 border-purple-600" onclick="showTab('personal-tab')">Personal</button>
+                        <button id="teams-button" class="py-2 px-4 text-gray-600" onclick="showTab('teams-tab')">Teams</button>
+                    </div>
+                    <div id="personal-tab" class="mt-4">
+                        <div class="flex items-center text-sm text-blue-600 mb-2">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>This Premium course is included in plan</span>
+                        </div>
+                        <div class="text-3xl font-bold text-red-600 mb-2">
+                            ₹549
+                            <span class="text-gray-500 line-through">₹2,699</span>
+                            <span class="text-red-600 text-xl">80% off</span>
+                        </div>
+                        <div class="text-sm text-red-600 mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            14 hours left at this price!
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-2 rounded mb-2">Add to cart</button>
+                        <button class="w-full border border-purple-600 text-purple-600 py-2 rounded mb-4">Buy now</button>
+                        <div class="text-center text-sm text-gray-600 mb-4">
+                            30-Day Money-Back Guarantee
+                            <br/>
+                            Full lifetime access
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-600 mb-4">
+                            <button class="flex items-center">
+                                <i class="fas fa-share mr-2"></i>
+                                Share
+                            </button>
+                            <button class="flex items-center">
+                                <i class="fas fa-gift mr-2"></i>
+                                Gift this course
+                            </button>
+                            <button class="flex items-center">
+                                <i class="fas fa-tag mr-2"></i>
+                                Apply Coupon
+                            </button>
+                        </div>
+                        <div class="border p-2 mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm text-gray-600">24T4MT160295 is applied</span>
+                                <button class="text-purple-600">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="flex">
+                                <input class="flex-1 border border-gray-300 p-2 rounded-l" placeholder="Enter Coupon" type="text"/>
+                                <button class="bg-purple-600 text-white p-2 rounded-r">Apply</button>
+                            </div>
+                        </div>
+                        <div class="text-center text-sm text-gray-600 mb-2">Subscribe to Udemy's top courses</div>
+                        <div class="text-center text-sm text-gray-600 mb-4">
+                            Get this course, plus 12,000+ of our top-rated courses, with Personal Plan.
+                            <a class="text-purple-600" href="#">Learn more</a>
+                        </div>
+                        <button class="w-full border border-purple-600 text-purple-600 py-2 rounded">Start subscription</button>
+                        <div class="text-center text-sm text-gray-600 mt-2">
+                            Starting at ₹550 per month
+                            <br/>
+                            Cancel anytime
+                        </div>
+                    </div>
+                    <div id="teams-tab" class="mt-4 hidden">
+                        <div class="flex items-center text-sm text-blue-600 mb-2">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span>This Premium course is included in plans</span>
+                        </div>
+                        <div class="text-lg text-gray-900 mb-2">
+                            Udemy Business
+                        </div>
+                        <div class="text-sm text-gray-600 mb-4">
+                            Subscribe to this course and 27,000+ top‑rated Udemy courses for your organization.
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            For teams of 2 or more users
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            27,000+ fresh & in-demand courses
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            Learning Engagement tools
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            SSO and LMS Integrations
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .fixed-container {
+    position: fixed; /* Fixes the position */
+    right: 20px; /* Distance from the right */
+    max-height: 95%; /* Maximum height for scrolling */
+    overflow-y: auto; /* Enables vertical scrolling */
+    z-index: 1000; /* Ensures it stays on top */
+    background-color: white; /* Background color */
+    border: 1px solid #ccc; /* Optional border */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional shadow */
+    padding: 16px; /* Padding inside the container */
+}
+            </style>
+
+            <script>
+                function showTab(tab) {
+                    document.getElementById('personal-tab').classList.add('hidden');
+                    document.getElementById('teams-tab').classList.add('hidden');
+                    document.getElementById(tab).classList.remove('hidden');
+                    document.getElementById('personal-button').classList.remove('border-purple-600', 'text-purple-600');
+                    document.getElementById('teams-button').classList.remove('border-purple-600', 'text-purple-600');
+                    if (tab === 'personal-tab') {
+                        document.getElementById('personal-button').classList.add('border-purple-600', 'text-purple-600');
+                    } else {
+                        document.getElementById('teams-button').classList.add('border-purple-600', 'text-purple-600');
+                    }
+                }
+            </script>
+            
+            
+                  </div>
+</div>
+        </div>
+       
+
+        
+
+
+
+      </div>
+    </div>
+
+    -->
+
+
+    
+
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <div class="bg-white text-black font-sans p-4" >
+        <div class="max-w-4xl mx-auto p-6 " style="border: solid purple;">
+            <h1 class="text-2xl font-bold mb-4">What you'll learn</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <ul class="list-none space-y-4">
+                        <!-- First 4 items visible initially -->
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">ChatGPT: Create content, synthesize information, and learn faster than ever with effective prompt engineering!</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">Productivity: Achieve your goals faster with ChatGPT, manage your time, prioritize tasks, and create an optimized daily schedule!</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">Soft Skills: Improve your communication, leadership, problem-solving, and social skills with personalized ChatGPT feedback!</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">AI Video Tools: Create an AI avatar that transforms scripts into presentations and quickly generates social media content!</span>
+                        </li>
+    
+                        <!-- Hidden content (Initially hidden) -->
+                        <div class="hidden-content" style="display:none;">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">AI Writing Tools: Automate writing tasks, generate effective copy, and integrate with Google Sheets/Excel!</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">Branding: Develop a visual identity, design logos, and generate content to establish a strong online presence!</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">Business: Streamline your workflow, automate repetitive tasks, and gain insights that help you make data-driven decisions for your business!</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">Midjourney: Use prompts, parameters, and modifiers to create amazing images that showcase your personal style and creativity!</span>
+                            </li>
+                        </div>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="list-none space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">ChatGPT: Turn your creativity into paid work, generate fresh ideas, reach new audiences, and scale up your projects!</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">Marketing: Generate targeted content with ChatGPT, capitalize on trends, create ads, newsletters, and social campaigns!</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">AI Video Tools: Easily create AI-generated speech for any use case and even clone your own voice entirely!</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1"></i>
+                            <span class="ml-2">AI Photo Tools: Add motion to images, dynamically enhance image aesthetics, and create custom images in bulk!</span>
+                        </li>
+    
+                        <!-- Hidden content for the second column (Initially hidden) -->
+                        <div class="hidden-content" style="display:none;">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">AI Music Tools: Create unique compositions for any type of video and save time with a streamlined creative process.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">DALL-E: Create amazing photos from prompts, fill in or remove elements of images using inpainting and outpainting techniques!</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">Multimodal: Combine multiple AI tools to create immersive and engaging content that would have previously taken an entire team to create!</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-purple-600 mt-1"></i>
+                                <span class="ml-2">Coding: Combine the power of ChatGPT with programming fundamentals, algorithms, debugging, and documentation!</span>
+                            </li>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="mt-4">
+                <button id="see-more" class="text-blue-600">See more <i class="fas fa-chevron-down"></i></button>
+            </div>
+        </div>
+    
+        <script>
+            document.getElementById('see-more').addEventListener('click', function() {
+                const hiddenContent = document.querySelectorAll('.hidden-content');
+                hiddenContent.forEach(content => {
+                    content.style.display = content.style.display === 'none' ? 'block' : 'none';
+                });
+                if (this.innerHTML.includes('See more')) {
+                    this.innerHTML = 'Show less <i class="fas fa-chevron-up"></i>';
+                } else {
+                    this.innerHTML = 'See more <i class="fas fa-chevron-down"></i>';
+                }
+            });
+        </script>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    <div class="bg-white text-gray-800 font-sans">
+        <div class="max-w-4xl mx-auto p-6">
+         <!-- Explore related topics -->
+         <div class="mb-6">
+          <h2 class="text-xl font-bold mb-4">
+           Explore related topics
+          </h2>
+          <div class="flex space-x-2">
+           <button class="px-4 py-2 bg-gray-200 text-gray-800 rounded">
+            ChatGPT
+           </button>
+           <button class="px-4 py-2 bg-gray-200 text-gray-800 rounded">
+            Other Office Productivity
+           </button>
+           <button class="px-4 py-2 bg-gray-200 text-gray-800 rounded">
+            Office Productivity
+           </button>
+          </div>
+         </div>
+         <!-- This course includes -->
+         <div class="mb-6">
+          <h2 class="text-xl font-bold mb-4">
+           This course includes:
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+           <ul class="space-y-2">
+            <li class="flex items-center">
+             <i class="fas fa-video mr-2">
+             </i>
+             30.5 hours on-demand video
+            </li>
+            <li class="flex items-center">
+             <i class="fas fa-file-alt mr-2">
+             </i>
+             22 articles
+            </li>
+            <li class="flex items-center">
+             <i class="fas fa-download mr-2">
+             </i>
+             106 downloadable resources
+            </li>
+            <li class="flex items-center">
+             <i class="fas fa-mobile-alt mr-2">
+             </i>
+             Access on mobile and TV
+            </li>
+           </ul>
+           <ul class="space-y-2">
+            <li class="flex items-center">
+             <i class="fas fa-closed-captioning mr-2">
+             </i>
+             Closed captions
+            </li>
+            <li class="flex items-center">
+             <i class="fas fa-audio-description mr-2">
+             </i>
+             Audio description in existing audio
+            </li>
+            <li class="flex items-center">
+             <i class="fas fa-trophy mr-2">
+             </i>
+             Certificate of completion
+            </li>
+           </ul>
+          </div>
+         </div>
+         <!-- Top companies offer this course -->
+         <div class="border-t border-gray-300 pt-4">
+          <h2 class="text-lg font-bold mb-2">
+           Top companies offer this course to their employees
+          </h2>
+          <p class="text-sm mb-4">
+           This course was selected for our collection of top-rated courses trusted by businesses worldwide.
+           <a class="text-blue-600" href="#">
+            Learn more
+           </a>
+          </p>
+          <div class="flex space-x-6">
+           <img alt="Nasdaq logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/QMxFuiYL9gbKQ0_fGJWLkEDl_eeWLAUc5Fx0OvLrO3Y.jpg" width="100"/>
+           <img alt="Volkswagen logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/jDYtF4UrEIMJ6RXXrhIqgj36RZNBSM3N05aQPcd8suQ.jpg" width="100"/>
+           <img alt="Box logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/__bVv21Y5yOaTs86tINUEiL_L0ePFxzVFI6tm76U3MA.jpg" width="100"/>
+           <img alt="NetApp logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/TPWaKRBi-N9YuFu6ZtzF3BEkymsnGZs-t4BV7CVtPg0.jpg" width="100"/>
+           <img alt="Eventbrite logo" class="h-10" height="50" src="https://storage.googleapis.com/a1aa/image/uNeLVjL68NArYHWImK6uzybBQFeXPNTQAiLKCuLGNwc.jpg" width="100"/>
+          </div>
+         </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="bg-white text-gray-800 font-sans">
+        <div class="max-w-4xl mx-auto p-4">
+            <h1 class="text-2xl font-bold mb-2">Course content</h1>
+            <p class="text-sm text-gray-600 mb-4">47 sections • 454 lectures • 30h 42m total length</p>
+            <a href="#" class="text-purple-600 text-sm mb-4 inline-block">Expand all sections</a>
+            
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section0')">
+                    <span><i class="fas fa-book-open mr-2"></i>ChatGPT Complete Guide Introduction</span>
+                    <span>3 lectures • 6min</span>
+                </div>
+                <div id="section0" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Start Here First (Important Course Details)</span>
+                        <div class="flex items-center">
+                            <a href="#" class="text-purple-600 text-sm mr-4">Preview</a>
+                            <span>03:28</span>
+                        </div>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Meet Your Instructors</span>
+                        <span>01:39</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Sneak Peak of What's to Come!</span>
+                        <div class="flex items-center">
+                            <a href="#" class="text-purple-600 text-sm mr-4">Preview</a>
+                            <span>01:22</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section1')">
+                    <span><i class="fas fa-lightbulb mr-2"></i>ChatGPT: Fundamentals and 150+ Prompting Ideas for ChatGPT</span>
+                    <span>14 lectures • 47min</span>
+                </div>
+                <div id="section1" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Prompting</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Basic Prompting Techniques</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Advanced Prompting Strategies</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Examples and Case Studies</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section2')">
+                    <span><i class="fas fa-cogs mr-2"></i>ChatGPT: Prompt Engineering and Custom 17 Page Prompting Guide PDF</span>
+                    <span>18 lectures • 1hr 4min</span>
+                </div>
+                <div id="section2" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Prompt Engineering</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Custom Prompting Guide Overview</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Advanced Prompt Engineering Techniques</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Case Studies and Applications</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section3')">
+                    <span><i class="fas fa-tools mr-2"></i>ChatGPT: Enhancements, Extensions, and Advanced Features</span>
+                    <span>18 lectures • 1hr 16min</span>
+                </div>
+                <div id="section3" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Enhancements</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Using Extensions Effectively</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Advanced Features Overview</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Practical Applications</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section4')">
+                    <span><i class="fas fa-stream mr-2"></i>ChatGPT: Simplify Complex Information, Instantly Proofread, and Re-Organize Data</span>
+                    <span>13 lectures • 29min</span>
+                </div>
+                <div id="section4" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Simplification</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Proofreading Techniques</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Data Re-Organization Strategies</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Practical Examples</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section5')">
+                    <span><i class="fas fa-pen-nib mr-2"></i>ChatGPT: Content Creation, Social Media, Copywriting, SEO, and Video Scripts</span>
+                    <span>23 lectures • 57min</span>
+                </div>
+                <div id="section5" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Content Creation</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Social Media Strategies</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Copywriting Techniques</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>SEO Best Practices</span>
+                        <span>17:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Video Script Writing</span>
+                        <span>20:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section6')">
+                    <span><i class="fas fa-user-graduate mr-2"></i>ChatGPT: Self-Guided Learning, Qualitative and Quantitative Research, and More</span>
+                    <span>21 lectures • 1hr</span>
+                </div>
+                <div id="section6" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Self-Guided Learning</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Qualitative Research Methods</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Quantitative Research Techniques</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Practical Applications</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section7')">
+                    <span><i class="fas fa-robot mr-2"></i>CustomGPTs: Create Your Own Custom Versions of ChatGPT</span>
+                    <span>7 lectures • 13min</span>
+                </div>
+                <div id="section7" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to CustomGPTs</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Creating Custom Versions</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Advanced Customization Techniques</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Practical Examples</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Additional Topics -->
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section8')">
+                    <span><i class="fas fa-brain mr-2"></i>ChatGPT: Advanced AI Techniques</span>
+                    <span>10 lectures • 45min</span>
+                </div>
+                <div id="section8" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Advanced AI</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Deep Learning Techniques</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Neural Network Applications</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Case Studies</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section9')">
+                    <span><i class="fas fa-chart-line mr-2"></i>ChatGPT: Data Analysis and Visualization</span>
+                    <span>12 lectures • 50min</span>
+                </div>
+                <div id="section9" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Data Analysis</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Data Visualization Techniques</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Advanced Data Analysis</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Practical Applications</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="border rounded-lg overflow-hidden mb-4">
+                <div class="bg-gray-100 p-4 flex justify-between items-center cursor-pointer" onclick="toggleSection('section10')">
+                    <span><i class="fas fa-shield-alt mr-2"></i>ChatGPT: Security and Privacy</span>
+                    <span>8 lectures • 30min</span>
+                </div>
+                <div id="section10" class="section-content hidden border-t">
+                    <div class="p-4 flex justify-between items-center">
+                        <span>Introduction to Security</span>
+                        <span>05:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Privacy Best Practices</span>
+                        <span>10:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Advanced Security Techniques</span>
+                        <span>15:00</span>
+                    </div>
+                    <div class="border-t p-4 flex justify-between items-center">
+                        <span>Case Studies</span>
+                        <span>17:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>    
+    
+
+
+    <script>
+        function toggleSection(id) {
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                if (section.id === id) {
+                    section.classList.toggle('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+<div class="max-w-5xl mx-auto px-6 py-8 bg-gray-50 rounded-lg shadow-lg">
+    <!-- Heading Section -->
+    <h1 class="text-4xl font-bold text-center mb-6 text-blue-600">Generative AI Course Overview</h1>
+  
+    <!-- Requirements Section -->
+    <h2 class="text-2xl font-semibold text-gray-800 mb-2">Requirements</h2>
+    <p class="text-lg text-gray-600 mb-4">
+      No prior experience with AI or programming is needed, but an eagerness to learn and explore new technologies is a plus!
+    </p>
+  
+    <!-- Course Description Section -->
+    <h2 class="text-2xl font-semibold text-gray-800 mb-2">Description</h2>
+    <p class="text-lg text-gray-600 mb-4">
+      Have you heard about the amazing things people and businesses are doing with AI but you don’t know where to start? 
+      Are you ready to instantly create AI integrations, workflow automations, video scripts, presentations, online courses, and much more? 
+      Perfect! You’ve made it to Udemy's bestselling GenAI course!
+    </p>
+    
+    <div id="moreText" class="text-lg text-gray-600 mb-4">
+      <p id="textContent" class="line-clamp-5">
+        This complete AI guide will work together to develop your skills with ChatGPT GPT-4, GPT-4o, GPT-o1, Custom GPTs, Microsoft Copilot, Google Gemini, Google Bard, 
+        and many other AI tools to make you more efficient and effective than ever.
+      </p>
+      <p class="line-clamp-5">
+        We've added 14+ hours of brand new content, Google Docs/Drive/Gmail/Sheets integrations with Gemini, multimodal uses with ChatGPT-4o, 
+        automations with Make.com, a 17-page "Prompt Engineering Guide," ChatGPT Chrome extensions, and much more!
+      </p>
+    </div>
+  
+    <!-- See More Button -->
+    <button id="seeMoreButton" class="mt-4 text-blue-500 hover:text-blue-700 font-semibold">
+      See More
+    </button>
+  
+    <!-- Skills Section -->
+    <h2 class="text-2xl font-semibold text-gray-800 mb-2 mt-6">Skills You'll Learn</h2>
+    <ul class="list-disc pl-5 space-y-2 text-gray-600">
+      <li class="text-lg">ChatGPT: Fundamentals and 150+ Prompting Ideas for ChatGPT</li>
+      <li class="text-lg">ChatGPT: Simplify Complex Information, Prompt Engineering, and 17-Page Prompting PDF</li>
+      <li class="text-lg">Content Creation, Social Media, Copywriting, Video Scripts, and Automations with Zapier</li>
+      <li class="text-lg">ChatGPT Plugins: Quickly Learn, Research, Prepare for Job Opportunities, and More</li>
+      <li class="text-lg">Code Generations, Algorithms, Debugging, and Documentation</li>
+      <li class="text-lg">Midjourney: Setup, Settings, Workflow, Commands, Prompting, and Stylization</li>
+      <li class="text-lg">DALL-E 2: Website Interface, Layout, Prompting, Creating Variations</li>
+      <li class="text-lg">Generative AI for Gigs, Side Hustles, Freelance, Selling Items Online, and Notion AI</li>
+      <li class="text-lg">AI Video: Create a Talking AI Avatar, Bulk Create TikToks, Reels, and Shorts</li>
+      <li class="text-lg">AI Photo: Make Your Photo Speak, AI Photoshop Replacement, and Remove Watermarks</li>
+    </ul>
+  
+    <!-- Additional Details Section -->
+    <h2 class="text-2xl font-semibold text-gray-800 mb-2 mt-6">Course Details</h2>
+    <p class="text-lg text-gray-600 mb-4">
+      The course includes 454 individual video lessons, 30.5 hours of learning content, 106 downloadable assets, 38 external resources, and much more! 
+      You'll have lifetime access to all tutorials and updates, along with Q&A support.
+    </p>
+  
+    <!-- Call to Action Section -->
+    <h2 class="text-2xl font-semibold text-gray-800 mb-2 mt-6">Who is This Course For?</h2>
+    <p class="text-lg text-gray-600 mb-4">
+      This course is designed for anyone interested in using AI tools like ChatGPT to create amazing content. Whether you're an entrepreneur, student, professional, 
+      or just a curious learner, this course is accessible, engaging, and empowering for everyone.
+    </p>
+  
+    <!-- Footer Section -->
+    <p class="text-lg font-semibold text-center mt-8 text-gray-800">Enroll now and transform your future with AI!</p>
+  </div>
+  
+  <script>
+    // Toggle "See More" text visibility
+    const seeMoreButton = document.getElementById('seeMoreButton');
+    const textContent = document.getElementById('textContent');
+    let isExpanded = false;
+  
+    seeMoreButton.addEventListener('click', () => {
+      isExpanded = !isExpanded;
+      if (isExpanded) {
+        textContent.classList.remove('line-clamp-5');
+        seeMoreButton.innerText = 'See Less';
+      } else {
+        textContent.classList.add('line-clamp-5');
+        seeMoreButton.innerText = 'See More';
+      }
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+<div class="bg-gray-100 p-4">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+     <h2 class="text-xl font-bold mb-4">
+      Frequently Bought Together
+     </h2>
+     <div class="space-y-4">
+      <!-- First Item -->
+      <div class="flex items-start space-x-4">
+       <img alt="Course thumbnail" class="w-24 h-24 rounded" height="100" src="https://storage.googleapis.com/a1aa/image/mHhGzFuxMJAOdBFE1eOve3hnfuAlD64ON06bP9IRucM.jpg" width="100"/>
+       <div class="flex-1">
+        <h3 class="text-lg font-semibold">
+         ChatGPT Complete Guide: Learn Generative AI, ChatGPT &amp; More
+        </h3>
+        <p class="text-gray-600">
+         Julian Melanson, Benza Maman, Leap Year Learning
+        </p>
+        <div class="flex items-center space-x-2 mt-1">
+         <span class="text-yellow-500">
+          <i class="fas fa-star">
+          </i>
+          4.5
+         </span>
+         <span class="text-gray-500">
+          (44,306)
+         </span>
+         <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded">
+          Premium
+         </span>
+         <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">
+          Bestseller
+         </span>
+        </div>
+       </div>
+       <div class="text-right">
+        <p class="text-lg font-semibold">
+         ₹2,699
+        </p>
+       </div>
+      </div>
+      <!-- Plus Icon -->
+      <div class="flex justify-center">
+       <div class="bg-gray-200 p-2 rounded-full">
+        <i class="fas fa-plus text-gray-600">
+        </i>
+       </div>
+      </div>
+      <!-- Second Item -->
+      <div class="flex items-start space-x-4">
+       <img alt="Course thumbnail" class="w-24 h-24 rounded" height="100" src="https://storage.googleapis.com/a1aa/image/mHhGzFuxMJAOdBFE1eOve3hnfuAlD64ON06bP9IRucM.jpg" width="100"/>
+       <div class="flex-1">
+        <h3 class="text-lg font-semibold">
+         ChatGPT, Midjourney, DALL-E 3 &amp; APIs - The Complete Guide
+        </h3>
+        <p class="text-gray-600">
+         Academind by Maximilian Schwarzmüller, Maximilian Schwarzmüller
+        </p>
+        <div class="flex items-center space-x-2 mt-1">
+         <span class="text-yellow-500">
+          <i class="fas fa-star">
+          </i>
+          4.6
+         </span>
+         <span class="text-gray-500">
+          (22,000)
+         </span>
+         <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded">
+          Premium
+         </span>
+        </div>
+       </div>
+       <div class="text-right">
+        <p class="text-lg font-semibold">
+         ₹799
+        </p>
+       </div>
+      </div>
+      <!-- Plus Icon -->
+      <div class="flex justify-center">
+       <div class="bg-gray-200 p-2 rounded-full">
+        <i class="fas fa-plus text-gray-600">
+        </i>
+       </div>
+      </div>
+      <!-- Third Item -->
+      <div class="flex items-start space-x-4">
+       <img alt="Course thumbnail" class="w-24 h-24 rounded" height="100" src="https://storage.googleapis.com/a1aa/image/mHhGzFuxMJAOdBFE1eOve3hnfuAlD64ON06bP9IRucM.jpg" width="100"/>
+       <div class="flex-1">
+        <h3 class="text-lg font-semibold">
+         ChatGPT Masters: Generative AI, Prompt Engineering, Chat GPT
+        </h3>
+        <p class="text-gray-600">
+         Diego Davila • 100,000+ Students, Phil Ebiner, Video School, ...
+        </p>
+        <div class="flex items-center space-x-2 mt-1">
+         <span class="text-yellow-500">
+          <i class="fas fa-star">
+          </i>
+          4.4
+         </span>
+         <span class="text-gray-500">
+          (4,153)
+         </span>
+         <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded">
+          Premium
+         </span>
+        </div>
+       </div>
+       <div class="text-right">
+        <p class="text-lg font-semibold">
+         ₹799
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- Total and Button -->
+     <div class="flex justify-between items-center mt-6">
+      <p class="text-lg font-semibold">
+       Total:
+       <span class="text-black">
+        ₹4,297
+       </span>
+      </p>
+      <button class="bg-purple-600 text-white px-6 py-2 rounded-lg">
+       Add all to cart
+      </button>
+     </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="font-roboto bg-white text-gray-800">
+    <div class="max-w-2xl mx-auto p-6">
+        <h2 class="text-2xl font-bold mb-4">
+            Instructors
+        </h2>
+
+        <!-- Profile 1 -->
+        <div class="border-b pb-4 mb-4">
+            <h3 class="text-xl font-bold text-purple-600 mb-1">
+                Julian Melanson
+            </h3>
+            <p class="text-gray-600 mb-4">
+                AI Expert & Bestselling Instructor
+            </p>
+            <div class="flex items-center mb-4">
+                <img alt="Portrait of Julian Melanson" class="w-20 h-20 rounded-full mr-4" height="80" src="https://storage.googleapis.com/a1aa/image/O6n5A3NjlxtY2sEYyVADEoGvUwQYlDSKBYKYge4C6tM.jpg" width="80"/>
+                <div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        <span class="text-gray-800">
+                            4.5 Instructor Rating
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-user text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            55,744 Reviews
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-users text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            462,765 Students
+                        </span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            7 Courses
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="mb-4">
+                My name is Julian, and I am a full-time teacher and bestselling instructor who is truly dedicated to helping students realize their
+                <span class="font-bold">
+                    full potential
+                </span>
+                . With the honor of teaching over
+                <span class="font-bold">
+                    450,000
+                </span>
+                students from
+                <span class="font-bold">
+                    130+
+                </span>
+                countries across the globe, I have honed my skills and become an expert in my field.
+            </p>
+            <div class="more-content hidden">
+                <p class="mb-4">
+                    My focus is on unlocking your potential to
+                    <span class="font-bold">
+                        10x your creativity and productivity
+                    </span>
+                    with
+                    <span class="font-bold">
+                        AI tools and filmmaking techniques
+                    </span>
+                    I've learned over the years creating countless amounts of content for clients from many industries.
+                </p>
+                <p class="mb-4">
+                    Join me on this journey, and together let's
+                    <span class="font-bold">
+                        unleash your creativity and take your skills to the next level!
+                    </span>
+                </p>
+            </div>
+            <a class="text-purple-600 font-bold cursor-pointer toggle-content">
+                Show more
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+
+        <!-- Profile 2 -->
+        <div class="border-b pb-4 mb-4">
+            <h3 class="text-xl font-bold text-purple-600 mb-1">
+                Sarah Connor
+            </h3>
+            <p class="text-gray-600 mb-4">
+                Full Stack Developer & Mentor
+            </p>
+            <div class="flex items-center mb-4">
+                <img alt="Portrait of Sarah Connor" class="w-20 h-20 rounded-full mr-4" height="80" src="https://storage.googleapis.com/a1aa/image/O6n5A3NjlxtY2sEYyVADEoGvUwQYlDSKBYKYge4C6tM.jpg" width="80"/>
+                <div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        <span class="text-gray-800">
+                            4.7 Instructor Rating
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-user text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            40,123 Reviews
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-users text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            315,000 Students
+                        </span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            5 Courses
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="mb-4">
+                My name is Sarah, and I'm passionate about guiding students through their web development journeys, from the basics to advanced
+                <span class="font-bold">
+                    full stack development
+                </span>
+                .
+            </p>
+            <div class="more-content hidden">
+                <p class="mb-4">
+                    I help learners develop real-world applications using JavaScript, React, Node.js, and more. Let's build something amazing together!
+                </p>
+            </div>
+            <a class="text-purple-600 font-bold cursor-pointer toggle-content">
+                Show more
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+
+        <!-- Profile 3 -->
+        <div class="border-b pb-4 mb-4">
+            <h3 class="text-xl font-bold text-purple-600 mb-1">
+                James Smith
+            </h3>
+            <p class="text-gray-600 mb-4">
+                Data Scientist & AI Specialist
+            </p>
+            <div class="flex items-center mb-4">
+                <img alt="Portrait of James Smith" class="w-20 h-20 rounded-full mr-4" height="80" src="https://storage.googleapis.com/a1aa/image/O6n5A3NjlxtY2sEYyVADEoGvUwQYlDSKBYKYge4C6tM.jpg" width="80"/>
+                <div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        <span class="text-gray-800">
+                            4.8 Instructor Rating
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-user text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            80,500 Reviews
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-users text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            500,000 Students
+                        </span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            10 Courses
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="mb-4">
+                I specialize in helping students harness the power of data and artificial intelligence to solve real-world problems.
+            </p>
+            <div class="more-content hidden">
+                <p class="mb-4">
+                    I have years of experience working with machine learning algorithms and data analysis tools, and I'm excited to share my knowledge!
+                </p>
+            </div>
+            <a class="text-purple-600 font-bold cursor-pointer toggle-content">
+                Show more
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+
+        <!-- Profile 4 -->
+        <div class="border-b pb-4 mb-4">
+            <h3 class="text-xl font-bold text-purple-600 mb-1">
+                Emma Watson
+            </h3>
+            <p class="text-gray-600 mb-4">
+                Digital Marketing Expert & Trainer
+            </p>
+            <div class="flex items-center mb-4">
+                <img alt="Portrait of Emma Watson" class="w-20 h-20 rounded-full mr-4" height="80" src="https://storage.googleapis.com/a1aa/image/O6n5A3NjlxtY2sEYyVADEoGvUwQYlDSKBYKYge4C6tM.jpg" width="80"/>
+                <div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        <span class="text-gray-800">
+                            4.6 Instructor Rating
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-user text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            60,200 Reviews
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-users text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            380,000 Students
+                        </span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            8 Courses
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="mb-4">
+                I teach students how to grow their businesses online using effective digital marketing strategies and SEO techniques.
+            </p>
+            <div class="more-content hidden">
+                <p class="mb-4">
+                    Whether it's social media marketing or running Google ads, I help learners maximize their digital marketing efforts.
+                </p>
+            </div>
+            <a class="text-purple-600 font-bold cursor-pointer toggle-content">
+                Show more
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+
+        <!-- Profile 5 -->
+        <div class="border-b pb-4 mb-4">
+            <h3 class="text-xl font-bold text-purple-600 mb-1">
+                John Doe
+            </h3>
+            <p class="text-gray-600 mb-4">
+                Software Engineering Specialist
+            </p>
+            <div class="flex items-center mb-4">
+                <img alt="Portrait of John Doe" class="w-20 h-20 rounded-full mr-4" height="80" src="https://storage.googleapis.com/a1aa/image/O6n5A3NjlxtY2sEYyVADEoGvUwQYlDSKBYKYge4C6tM.jpg" width="80"/>
+                <div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        <span class="text-gray-800">
+                            4.9 Instructor Rating
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-user text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            90,500 Reviews
+                        </span>
+                    </div>
+                    <div class="flex items-center mb-1">
+                        <i class="fas fa-users text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            620,000 Students
+                        </span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-gray-600 mr-2"></i>
+                        <span class="text-gray-800">
+                            12 Courses
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="mb-4">
+                I have worked on various large-scale software projects and am here to help you master the art of software engineering.
+            </p>
+            <div class="more-content hidden">
+                <p class="mb-4">
+                    I focus on helping learners understand core programming concepts, algorithms, and data structures.
+                </p>
+            </div>
+            <a class="text-purple-600 font-bold cursor-pointer toggle-content">
+                Show more
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.toggle-content').forEach(function(toggleButton) {
+        toggleButton.addEventListener('click', function() {
+            var moreContent = this.closest('.border-b').querySelector('.more-content');
+            if (moreContent.classList.contains('hidden')) {
+                moreContent.classList.remove('hidden');
+                this.innerHTML = 'Show less <i class="fas fa-chevron-up"></i>';
+            } else {
+                moreContent.classList.add('hidden');
+                this.innerHTML = 'Show more <i class="fas fa-chevron-down"></i>';
+            }
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="bg-white text-black">
+    <div class="container mx-auto p-4">
+        <h2 class="text-2xl font-bold mb-4">
+            More Courses by
+            <span class="text-purple-700">
+                Julian Melanson
+            </span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Social Media Film School: TikTok, Instagram, YouTube course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/0NYgwhhNEeCKAbeGjCdM_3zCCcPnObO4CRGcLrEWM_4.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Social Media Film School: TikTok, Instagram, YouTube ...
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Dan Britain, Julian Melanson, Justine ...
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.5
+                    </span>
+                    <span class="ml-2">
+                        (1107)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    21 total hours • 204 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹799
+                </p>
+            </a>
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Video Editing Masterclass: Edit Your Videos Like a Pro! course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/xKc9KVtL96IvKqg_tIFNDtgLZt3GhMu9n0JwU3Vs3WQ.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Video Editing Masterclass: Edit Your Videos Like a Pro!
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Julian Melanson
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.4
+                    </span>
+                    <span class="ml-2">
+                        (1208)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    16.5 total hours • 164 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹3,299
+                </p>
+            </a>
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Complete Filmmaker Guide: Become an Incredible Video ... course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/NwO5jev2JIFDwbYnDWMAVikMolxtLNlHOlwd1Y2f87c.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Complete Filmmaker Guide: Become an Incredible Video ...
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Julian Melanson, Leap Year Learning
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.6
+                    </span>
+                    <span class="ml-2">
+                        (873)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    5.5 total hours • 83 lectures • Beginner
+                </p>
+                <p class="font-bold mt-2">
+                    ₹3,099
+                </p>
+            </a>
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Social Media Film School: TikTok, Instagram, YouTube course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/0NYgwhhNEeCKAbeGjCdM_3zCCcPnObO4CRGcLrEWM_4.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Social Media Film School: TikTok, Instagram, YouTube ...
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Dan Britain, Julian Melanson, Justine ...
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.5
+                    </span>
+                    <span class="ml-2">
+                        (1107)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    21 total hours • 204 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹799
+                </p>
+            </a>
+        </div>
+        <h2 class="text-2xl font-bold mb-4">
+            More Courses by
+            <span class="text-purple-700">
+                Benza Maman
+            </span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Ableton Live 12 Masterclass: Complete Music Production ... course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/B3leekWEGTSGp1lUyQuGCVj_zqbcABNTM7Qbrj_ZWm8.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Ableton Live 12 Masterclass: Complete Music Production ...
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Benza Maman
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.5
+                    </span>
+                    <span class="ml-2">
+                        (425)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    14 total hours • 169 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹3,499
+                </p>
+            </a>
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Music Production Boot Camp 2025: Create Music in Ableton course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/Zpe_6-P_UYApOMbgQpWA2EJJKpV_QcHWm-Xvw8IvTEo.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Music Production Boot Camp 2025: Create Music in Ableton
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Benza Maman
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.9
+                    </span>
+                    <span class="ml-2">
+                        (73)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    26 total hours • 329 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹799
+                </p>
+            </a>
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Music Production Boot Camp 2025: Create Music in Ableton course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/Zpe_6-P_UYApOMbgQpWA2EJJKpV_QcHWm-Xvw8IvTEo.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Music Production Boot Camp 2025: Create Music in Ableton
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Benza Maman
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.9
+                    </span>
+                    <span class="ml-2">
+                        (73)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    26 total hours • 329 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹799
+                </p>
+            </a>
+            <a href="#" class="border p-4" style="max-width: 250px; height: auto;">
+                <img alt="Music Production Boot Camp 2025: Create Music in Ableton course image" class="w-full mb-4" height="150" src="https://storage.googleapis.com/a1aa/image/Zpe_6-P_UYApOMbgQpWA2EJJKpV_QcHWm-Xvw8IvTEo.jpg" width="250"/>
+                <h3 class="font-bold">
+                    Music Production Boot Camp 2025: Create Music in Ableton
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Benza Maman
+                </p>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <span class="text-yellow-500">
+                        <i class="fas fa-star">
+                        </i>
+                        4.9
+                    </span>
+                    <span class="ml-2">
+                        (73)
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    26 total hours • 329 lectures • All Levels
+                </p>
+                <p class="font-bold mt-2">
+                    ₹799
+                </p>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4 py-8">
+     <div class="text-center mb-8">
+      <p class="text-sm">
+       Top companies choose
+       <a class="text-blue-400" href="#">
+        Udemy Business
+       </a>
+       to build in-demand career skills.
+      </p>
+     </div>
+     <div class="flex justify-center mb-8">
+      <img alt="Nasdaq logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/ekktPB9iaFbDbV5hXmQB054Or0Of1HCn_Ta5fRKhRkI.jpg" width="80"/>
+      <img alt="box logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/sTSpHmP-LHBve1_MuVVe6bQxYznHsklDFdfzDQjzmn0.jpg" width="80"/>
+      <img alt="NetApp logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/eEZGaXefhB7DWI_kum4XTLdNn7Yq_RQ_A-6TpVch-Mw.jpg" width="80"/>
+      <img alt="eventbrite logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/2dVc_0nxpIc-MS3_BROwauuWAnpIjWNsd3DMTovl1Ts.jpg" width="80"/>
+     </div>
+     <div class="border-t border-gray-700 pt-8">
+      <h2 class="text-lg font-semibold mb-4 text-white">
+       Explore top skills and certifications
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+       <div>
+        <h3 class="font-semibold mb-2">
+         Certifications by Issuer
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Amazon Web Services (AWS) certifications
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Six Sigma Certifications
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Microsoft Certifications
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Cisco Certifications
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Tableau Certifications
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           See all Certifications
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Certifications by Skill
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Cybersecurity Certification
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Project Management Certification
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Cloud Certification
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Data Analytics Certification
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           HR Management Certification
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           See all Certifications
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Web Development
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Web Development
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Javascript
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           React JS
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Angular
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Java
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Data Science
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Data Science
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Python
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Machine Learning
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           ChatGPT
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Deep Learning
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         IT Certifications
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Amazon AWS
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           AWS Certified Cloud Practitioner
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           AZ-900: Microsoft Azure Fundamentals
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           AWS Certified Solutions Architect - Associate
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Kubernetes
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Communication
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Communication Skills
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Presentation Skills
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Public Speaking
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Writing
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           PowerPoint
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Leadership
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Leadership
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Management Skills
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Project Management
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Personal Productivity
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Emotional Intelligence
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Business Analytics &amp; Intelligence
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Microsoft Excel
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           SQL
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Microsoft Power BI
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Data Analysis
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Business Analysis
+          </a>
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-700 mt-8 pt-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+       <div>
+        <h3 class="font-semibold mb-2">
+         About
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           About us
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Careers
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Contact us
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Blog
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Investors
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Discovery Udemy
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Get the app
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Teach on Udemy
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Plans and Pricing
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Affiliate
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Help and Support
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Udemy for Business
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Udemy Business
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div>
+        <h3 class="font-semibold mb-2">
+         Legal &amp; Accessibility
+        </h3>
+        <ul>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Accessibility statement
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Privacy policy
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Sitemap
+          </a>
+         </li>
+         <li>
+          <a class="text-gray-400 hover:text-white" href="#">
+           Terms
+          </a>
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-700 mt-8 pt-8 flex justify-between items-center">
+      <div class="text-gray-400 text-sm">
+       <a class="text-gray-400 hover:text-white" href="#">
+        © 2023 Udemy, Inc.
+       </a>
+      </div>
+      <div class="text-gray-400 text-sm">
+       <a class="text-gray-400 hover:text-white" href="#">
+        Cookie settings
+       </a>
+      </div>
+      <div class="text-gray-400 text-sm flex items-center">
+       <a class="text-gray-400 hover:text-white" href="#">
+        English
+       </a>
+       <i class="fas fa-globe ml-2">
+       </i>
+      </div>
+     </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<script src="script.js"></script>
+<script src="courses.js"></script>
+
+
+
+
+
+
+            
+  </body>
+</html>

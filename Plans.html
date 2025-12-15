@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udemy Header Clone</title>
+    <link rel="stylesheet" href="styles.css">
+   
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <!-- Custom CSS -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* Explore Dropdown */
+.explore-container {
+    position: static; /* Fixed navbar shift issue */
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .explore-container {
+        display: block;
+    }
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 0.625rem 1.25rem;
+    background-color: #f0f0f0;
+    color: #1c1d1f;
+    font-size: 0.875rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 15; /* Ensure button stays above */
+}
+
+.explore-btn:hover {
+    background-color: #a435f0;
+    color: white;
+}
+
+.dropdown {
+    position: absolute;
+    top: 75px;
+    left: 100px;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    display: none;
+    z-index: 14; /* Below button but above navbar */
+    /* padding: 0.625rem; */
+}
+
+.explore-container:hover .dropdown {
+    display: block;
+}
+
+/* Ensure Navbar Stays in Place */
+.navbar {
+    position: relative;
+    z-index: 10; /* Lower than dropdown */
+}
+
+.dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.dropdown-item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.625rem;
+    color: #1c1d1f;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: #e0e0e0;
+}
+
+.dropdown-item i {
+    margin-left: 0.625rem;
+    font-size: 0.75rem;
+}
+
+/* Sub-dropdown positioning */
+.sub-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    width: 200px;
+    display: none;
+    padding: 0.3125rem;
+    z-index: 15; /* Ensure sub-dropdown stays visible */
+}
+
+.dropdown-item:hover .sub-dropdown {
+    display: block;
+}
+
+.nested-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    width: 200px;
+    display: none;
+    padding: 0.3125rem;
+    z-index: 16; /* Keep it above other elements */
+}
+
+.sub-dropdown-item:hover .nested-dropdown {
+    display: block;
+}
+
+.sub-dropdown a,
+.nested-dropdown a {
+    display: block;
+    padding: 0.5rem;
+    color: #1c1d1f;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.sub-dropdown a:hover,
+.nested-dropdown a:hover {
+    background-color: #e0e0e0;
+}
+
+.sub-dropdown-item {
+    position: relative;
+}
+
+    </style>
+
+
+</head>
+<body>
+<div class="main">
+ <!-- Main Navbar -->
+ <style>
+    .category-link.active {
+        color: #6B46C1;
+        /* border-left: none !important; */
+    }
+    
+  
+</style>
+ <nav class="navbar">
+    <div class="container" >
+        <div class="navbar-content">
+            <!-- Logo -->
+            <a href="index.html" class="logo">Udemy</a>
+            
+            <!-- Explore Dropdown (visible on desktop) -->
+            <div class="explore-container">
+                <a href="#" class="explore-btn">Explore</a>
+                <div class="dropdown">
+                    <div class="dropdown-list">
+                        <div class="dropdown-item">
+                            Development <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Web Development <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Frontend</a>
+                                        <a href="#">Backend</a>
+                                        <a href="#">Full Stack</a>
+                                    </div>
+                                </div>
+                                <div class="sub-dropdown-item">
+                                    <a href="#">App Development <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Android</a>
+                                        <a href="#">iOS</a>
+                                        <a href="#">Cross-Platform</a>
+                                    </div>
+                                </div>
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Software Engineering <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Testing</a>
+                                        <a href="#">Algorithms</a>
+                                        <a href="#">Data Structures</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            Business <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Entrepreneurship <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Startups</a>
+                                        <a href="#">Investment</a>
+                                    </div>
+                                </div>
+                                <a href="#">Management</a>
+                                <a href="#">Marketing</a>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            Finance & Accounting <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <div class="sub-dropdown-item">
+                                    <a href="#">Investing <i class="fas fa-chevron-right"></i></a>
+                                    <div class="nested-dropdown">
+                                        <a href="#">Stock Market</a>
+                                        <a href="#">Crypto</a>
+                                    </div>
+                                </div>
+                                <a href="#">Financial Analysis</a>
+                                <a href="#">Taxation</a>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            IT & Software <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <a href="#">Networking</a>
+                                <a href="#">Cyber Security</a>
+                                <a href="#">Cloud Computing</a>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-item">
+                            Marketing <i class="fas fa-chevron-right"></i>
+                            <div class="sub-dropdown">
+                                <a href="#">SEO</a>
+                                <a href="#">Social Media</a>
+                                <a href="#">Content Marketing</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search for anything">
+                </div>
+            </div>
+            
+            <!-- Mobile Toggle Button -->
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Desktop Nav Links -->
+            <div class="nav-links">
+                <a href="Plans.html" class="nav-linkk">Plans & Pricing</a>
+                <a href="Udemy-Business.html" class="nav-linkk">Udemy Business</a>
+                <a href="" class="nav-link">Teach on Udemy</a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+                
+                <!-- Auth Buttons -->
+                <a href="#" class="btn btn-outline">Log in</a>
+                <a href="#" class="btn btn-primary">Sign up</a>
+                
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="language-btn">
+                        <i class="fas fa-globe"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (hidden by default) -->
+        <div class="mobile-menu">
+            <!-- Mobile Search -->
+            <div class="mobile-search">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search for anything">
+                </div>
+            </div>
+            
+            <!-- Mobile Nav Links -->
+            <div class="mobile-nav-links">
+                <a href="Login.html" class="mobile-nav-link">Log in</a>
+                <a href="Sign.html" class="mobile-nav-link">Sign up</a>
+                <a href="Plans.html" class="mobile-nav-link">Plans & Pricing</a>
+                <a href="Udemy-Business.html" class="mobile-nav-link">Udemy Business</a>
+                <a href="#" class="mobile-nav-link">Teach on Udemy</a>
+                <a href="#" class="mobile-nav-link">Shopping Cart</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    
+    <!-- Plans & Pricing Section -->
+     
+    
+
+    
+    
+        
+    
+           
+    <div class=" text-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="text-center" style="padding-top: 90px;">
+                <h2 class="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+                    Choose a plan for success
+                </h2>
+                <p class="mt-2 text-base text-gray-600">
+                    Don't want to buy courses one by one? Pick a plan to help you, your team, or your organization achieve outcomes faster.
+                </p>
+            </div>
+            
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Personal Plan -->
+                <div class="border border-gray-200 rounded-lg shadow-sm">
+                    <div class="bg-gray-100 p-6 rounded-t-lg border-b-4 border-purple-600">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Personal Plan</h3>
+                        <p class="mt-4 text-sm text-gray-600 flex items-center"><i class="fas fa-user mr-2"></i> Individual</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-2xl font-semibold text-gray-900">Starting at ₹850 per month</p>
+                        <p class="mt-4 text-sm text-gray-600">Billed monthly or annually. Cancel anytime.</p>
+                        <a href="#" class="mt-6 block w-full bg-purple-600 text-white text-center font-semibold py-2 rounded-md hover:bg-purple-700">Start subscription <i class="fas fa-arrow-right ml-2"></i></a>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Access to 12,000+ top courses</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Certification prep</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Goal-focused recommendations</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> AI-powered coding exercises</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Team Plan -->
+                <div class="border border-gray-200 rounded-lg shadow-sm">
+                    <div class="bg-gray-100 p-6 rounded-t-lg border-b-4 border-purple-600">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Team Plan</h3>
+                        <p class="mt-4 text-sm text-gray-600 flex items-center"><i class="fas fa-users mr-2"></i> 2 to 20 people</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-2xl font-semibold text-gray-900">₹2,000 a month per user</p>
+                        <p class="mt-4 text-sm text-gray-600">Billed annually. Cancel anytime.</p>
+                        <a href="#" class="mt-6 block w-full bg-purple-600 text-white text-center font-semibold py-2 rounded-md hover:bg-purple-700">Start subscription <i class="fas fa-arrow-right ml-2"></i></a>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Access to 12,000+ top courses</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Certification prep</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Goal-focused recommendations</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> AI-powered coding exercises</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Analytics and adoption reports</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Enterprise Plan -->
+                <div class="border border-gray-200 rounded-lg shadow-sm">
+                    <div class="bg-gray-100 p-6 rounded-t-lg border-b-4 border-purple-600">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Enterprise Plan</h3>
+                        <p class="mt-4 text-sm text-gray-600 flex items-center"><i class="fas fa-building mr-2"></i> More than 20 people</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-2xl font-semibold text-gray-900">Contact sales for pricing</p>
+                        <a href="#" class="mt-6 block w-full bg-purple-600 text-white text-center font-semibold py-2 rounded-md hover:bg-purple-700">Request a demo <i class="fas fa-arrow-right ml-2"></i></a>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Access to 27,000+ top courses</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Certification prep</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Goal-focused recommendations</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> AI-powered coding exercises</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Advanced analytics and insights</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Dedicated customer success team</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> International course collection featuring 15 languages</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Customizable content</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Hands-on tech training with add-on</li>
+                            <li class="flex items-start"><i class="fas fa-check text-green-500 mr-2"></i> Strategic implementation services with add-on</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="flex justify-center space-x-8 mb-8">
+        <img alt="Volkswagen logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/bXwkzkflpzlyh_oesiPl5eEfBZnxWNRjRqXV95HWfuY.jpg" width="120"/>
+        <img alt="Samsung logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/Sc08NFL_2uLOsXknpqRLQ_TuDZsVkVbbh7CdWiN_ATM.jpg" width="120"/>
+        <img alt="Cisco logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/Z3pEKgd8Cx4dU9Pff43Tn-_VQPLTpmdnpYmW3bvWXbc.jpg" width="120"/>
+        <img alt="Vimeo logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/hFeOdSaIdmSVdjj3IeinsClMPjHusoYx6mHksTJB_nE.jpg" width="120"/>
+        <img alt="P&G logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/Hq1H2rGO6M-pBkTdeFF4CfMvz-onCM9yoRD-e3xYi3o.jpg" width="120"/>
+        <img alt="Hewlett Packard Enterprise logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/kudwtP2fJHNGWJhRWR4EKBL939J9nlBH3qBxoL3M71g.jpg" width="120"/>
+        <img alt="Citi logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/gQBM55YYuDsblwNH4LE_yhGfmGornOcrOGSy9_7YmMA.jpg" width="120"/>
+        <img alt="Ericsson logo" class="h-16 object-contain" height="70" src="https://storage.googleapis.com/a1aa/image/FO_dv-DfzKiF6yLdNGZXZw39eXpj_vwS6Es2tWDrJCU.jpg" width="120"/>
+    </div>
+    <p class="text-center text-gray-600 mb-8">
+        Trusted by over 16,000 companies and millions of learners around the world
+    </p>    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    <div class="bg-gray-100">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+         <h2 class="text-3xl font-extrabold text-gray-900 mb-8">
+          See what others are achieving through learning
+         </h2>
+         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-lg shadow-md">
+           <p class="text-gray-600 mb-4">
+            “
+           </p>
+           <p class="text-gray-600 mb-4">
+            Udemy was rated the most popular online course or certification program for learning how to code according to StackOverflow's 2023 Developer survey.
+           </p>
+           <div class="flex items-center mb-4">
+            <img alt="StackOverflow logo" class="w-10 h-10 rounded-full mr-4" height="40" src="https://storage.googleapis.com/a1aa/image/g8c2psNkRjLTVQ0u8mVi3i5KKctJKT9kvneZvaS_r34.jpg" width="40"/>
+            <div>
+             <p class="text-gray-900 font-bold">
+              StackOverflow
+             </p>
+             <p class="text-gray-600">
+              37,076 responses collected
+             </p>
+            </div>
+           </div>
+           <a class="text-purple-600 hover:underline" href="#">
+            View Web Development courses →
+           </a>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md">
+           <p class="text-gray-600 mb-4">
+            “
+           </p>
+           <p class="text-gray-600 mb-4">
+            Udemy was truly a game-changer and a great guide for me as we brought Dimensional to life.
+           </p>
+           <div class="flex items-center mb-4">
+            <img alt="Alvin Lim" class="w-10 h-10 rounded-full mr-4" height="40" src="https://storage.googleapis.com/a1aa/image/zBExkgL1xyoYYeXTV9DtVQFZQ_vsmQEw-T79K1Lc-R4.jpg" width="40"/>
+            <div>
+             <p class="text-gray-900 font-bold">
+              Alvin Lim
+             </p>
+             <p class="text-gray-600">
+              Technical Co-Founder, CTO at Dimensional
+             </p>
+            </div>
+           </div>
+           <a class="text-purple-600 hover:underline" href="#">
+            View this iOS &amp; Swift course →
+           </a>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md">
+           <p class="text-gray-600 mb-4">
+            “
+           </p>
+           <p class="text-gray-600 mb-4">
+            Udemy gives you the ability to be persistent. I learned exactly what I needed to know in the real world. It helped me sell myself to get a new role.
+           </p>
+           <div class="flex items-center mb-4">
+            <img alt="William A. Wacilin" class="w-10 h-10 rounded-full mr-4" height="40" src="https://storage.googleapis.com/a1aa/image/6h0oUpaF5jjHPaJTjcS8di9Sr6RABn6E3NGH7qO4HIA.jpg" width="40"/>
+            <div>
+             <p class="text-gray-900 font-bold">
+              William A. Wacilin
+             </p>
+             <p class="text-gray-600">
+              Partner Account Manager at Amazon Web Services
+             </p>
+            </div>
+           </div>
+           <a class="text-purple-600 hover:underline" href="#">
+            View this AWS course →
+           </a>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md">
+           <p class="text-gray-600 mb-4">
+            “
+           </p>
+           <p class="text-gray-600 mb-4">
+            With Udemy Business employees were able to marry the two together, technology and consultant soft skills... to help drive their careers forward.
+           </p>
+           <div class="flex items-center mb-4">
+            <img alt="Ian Stevens" class="w-10 h-10 rounded-full mr-4" height="40" src="https://storage.googleapis.com/a1aa/image/9wxeLWxsOX7cNrkZJcb945kkGkKhGd0VczMZMOoUT2o.jpg" width="40"/>
+            <div>
+             <p class="text-gray-900 font-bold">
+              Ian Stevens
+             </p>
+             <p class="text-gray-600">
+              Head of Capability Development, North America at Publicis Sapient
+             </p>
+            </div>
+           </div>
+           <a class="text-purple-600 hover:underline" href="#">
+            Read full story →
+           </a>
+          </div>
+         </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- footer section     -->
+
+
+
+    
+
+
+
+    <div class="bg-gray-900 text-white">
+        <div class="container mx-auto px-4 py-8">
+         <div class="text-center mb-8">
+          <p class="text-sm">
+           Top companies choose
+           <a class="text-blue-400" href="#">
+            Udemy Business
+           </a>
+           to build in-demand career skills.
+          </p>
+         </div>
+         <div class="flex justify-center mb-8">
+          <img alt="Nasdaq logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/ekktPB9iaFbDbV5hXmQB054Or0Of1HCn_Ta5fRKhRkI.jpg" width="80"/>
+          <img alt="box logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/sTSpHmP-LHBve1_MuVVe6bQxYznHsklDFdfzDQjzmn0.jpg" width="80"/>
+          <img alt="NetApp logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/eEZGaXefhB7DWI_kum4XTLdNn7Yq_RQ_A-6TpVch-Mw.jpg" width="80"/>
+          <img alt="eventbrite logo" class="mx-2" height="20" src="https://storage.googleapis.com/a1aa/image/2dVc_0nxpIc-MS3_BROwauuWAnpIjWNsd3DMTovl1Ts.jpg" width="80"/>
+         </div>
+         <div class="border-t border-gray-700 pt-8">
+          <h2 class="text-lg font-semibold mb-4 text-white">
+           Explore top skills and certifications
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+           <div>
+            <h3 class="font-semibold mb-2">
+             Certifications by Issuer
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Amazon Web Services (AWS) certifications
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Six Sigma Certifications
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Microsoft Certifications
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Cisco Certifications
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Tableau Certifications
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               See all Certifications
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Certifications by Skill
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Cybersecurity Certification
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Project Management Certification
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Cloud Certification
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Data Analytics Certification
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               HR Management Certification
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               See all Certifications
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Web Development
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Web Development
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Javascript
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               React JS
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Angular
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Java
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Data Science
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Data Science
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Python
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Machine Learning
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               ChatGPT
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Deep Learning
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             IT Certifications
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Amazon AWS
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               AWS Certified Cloud Practitioner
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               AZ-900: Microsoft Azure Fundamentals
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               AWS Certified Solutions Architect - Associate
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Kubernetes
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Communication
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Communication Skills
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Presentation Skills
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Public Speaking
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Writing
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               PowerPoint
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Leadership
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Leadership
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Management Skills
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Project Management
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Personal Productivity
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Emotional Intelligence
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Business Analytics &amp; Intelligence
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Microsoft Excel
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               SQL
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Microsoft Power BI
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Data Analysis
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Business Analysis
+              </a>
+             </li>
+            </ul>
+           </div>
+          </div>
+         </div>
+         <div class="border-t border-gray-700 mt-8 pt-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+           <div>
+            <h3 class="font-semibold mb-2">
+             About
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               About us
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Careers
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Contact us
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Blog
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Investors
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Discovery Udemy
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Get the app
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Teach on Udemy
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Plans and Pricing
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Affiliate
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Help and Support
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Udemy for Business
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Udemy Business
+              </a>
+             </li>
+            </ul>
+           </div>
+           <div>
+            <h3 class="font-semibold mb-2">
+             Legal &amp; Accessibility
+            </h3>
+            <ul>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Accessibility statement
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Privacy policy
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Sitemap
+              </a>
+             </li>
+             <li>
+              <a class="text-gray-400 hover:text-white" href="#">
+               Terms
+              </a>
+             </li>
+            </ul>
+           </div>
+          </div>
+         </div>
+         <div class="border-t border-gray-700 mt-8 pt-8 flex justify-between items-center">
+          <div class="text-gray-400 text-sm">
+           <a class="text-gray-400 hover:text-white" href="#">
+            © 2023 Udemy, Inc.
+           </a>
+          </div>
+          <div class="text-gray-400 text-sm">
+           <a class="text-gray-400 hover:text-white" href="#">
+            Cookie settings
+           </a>
+          </div>
+          <div class="text-gray-400 text-sm flex items-center">
+           <a class="text-gray-400 hover:text-white" href="#">
+            English
+           </a>
+           <i class="fas fa-globe ml-2">
+           </i>
+          </div>
+         </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+    <script src="courses.js"></script>
+    
+    
+
+</body>
+</html>

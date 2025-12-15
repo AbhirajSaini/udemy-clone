@@ -1,0 +1,55 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Check Your Inbox
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-white flex items-center justify-center min-h-screen">
+  <div class="flex flex-col md:flex-row items-center justify-center">
+   <div class="mb-8 md:mb-0 md:mr-8">
+    <img alt="Illustration of two people exchanging a document with various icons in the background" class="w-80 h-80" src="https://placehold.co/400x400"/>
+   </div>
+   <div class="w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-4">
+     Check your inbox
+    </h1>
+    <p class="mb-4">
+     Enter the 6-digit code we sent to
+     <strong>
+      manishyadav@gmail.com
+     </strong>
+     to finish your login.
+    </p>
+    <div class="mb-4">
+     <label class="sr-only" for="code">
+      6-digit code
+     </label>
+     <div class="relative">
+      <i class="fas fa-lock absolute left-3 top-3 text-gray-400">
+      </i>
+      <input class="w-full pl-10 pr-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600" id="code" placeholder="6-digit code" type="text"/>
+     </div>
+    </div>
+    <button class="w-full bg-purple-600 text-white py-2 rounded-md hover:bg-purple-700 transition duration-200">
+     Log in
+    </button>
+    <p class="mt-4 text-sm text-gray-600">
+     Didn't receive the code?
+     <a class="text-black font-bold" href="#">
+      Resend code in 20
+     </a>
+    </p>
+    <p class="mt-4 text-sm">
+     <a class="text-purple-600 font-bold" href="#">
+      Log in to a different account
+     </a>
+    </p>
+   </div>
+  </div>
+ </body>
+</html>

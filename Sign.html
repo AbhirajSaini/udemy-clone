@@ -1,0 +1,405 @@
+<html>
+
+<head>
+  <title>Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+
+
+    
+
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+      /* Explore Dropdown */
+.explore-container {
+  position: static; /* Fixed navbar shift issue */
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .explore-container {
+      display: block;
+  }
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  background-color: #f0f0f0;
+  color: #1c1d1f;
+  font-size: 0.875rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 15; /* Ensure button stays above */
+}
+
+.explore-btn:hover {
+  background-color: #a435f0;
+  color: white;
+}
+
+.dropdown {
+  position: absolute;
+  top: 75px;
+  left: 100px;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  display: none;
+  z-index: 14; /* Below button but above navbar */
+  /* padding: 0.625rem; */
+}
+
+.explore-container:hover .dropdown {
+  display: block;
+}
+
+/* Ensure Navbar Stays in Place */
+.navbar {
+  position: relative;
+  z-index: 10; /* Lower than dropdown */
+}
+
+.dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dropdown-item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.625rem;
+  color: #1c1d1f;
+  background: #f9f9f9;
+  border-radius: 4px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #e0e0e0;
+}
+
+.dropdown-item i {
+  margin-left: 0.625rem;
+  font-size: 0.75rem;
+}
+
+/* Sub-dropdown positioning */
+.sub-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background-color: white;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  width: 200px;
+  display: none;
+  padding: 0.3125rem;
+  z-index: 15; /* Ensure sub-dropdown stays visible */
+}
+
+.dropdown-item:hover .sub-dropdown {
+  display: block;
+}
+
+.nested-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background-color: white;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  width: 200px;
+  display: none;
+  padding: 0.3125rem;
+  z-index: 16; /* Keep it above other elements */
+}
+
+.sub-dropdown-item:hover .nested-dropdown {
+  display: block;
+}
+
+.sub-dropdown a,
+.nested-dropdown a {
+  display: block;
+  padding: 0.5rem;
+  color: #1c1d1f;
+  background: #f9f9f9;
+  border-radius: 4px;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.sub-dropdown a:hover,
+.nested-dropdown a:hover {
+  background-color: #e0e0e0;
+}
+
+.sub-dropdown-item {
+  position: relative;
+}
+
+  </style>
+
+
+</head>
+<body>
+<div class="main">
+<!-- Main Navbar -->
+<style>
+  .category-link.active {
+      color: #6B46C1;
+      /* border-left: none !important; */
+  }
+  
+
+</style>
+<nav class="navbar">
+  <div class="container" >
+      <div class="navbar-content">
+          <!-- Logo -->
+          <a href="index.html" class="logo">Udemy</a>
+          
+          <!-- Explore Dropdown (visible on desktop) -->
+          <div class="explore-container">
+              <a href="#" class="explore-btn">Explore</a>
+              <div class="dropdown">
+                  <div class="dropdown-list">
+                      <div class="dropdown-item">
+                          Development <i class="fas fa-chevron-right"></i>
+                          <div class="sub-dropdown">
+                              <div class="sub-dropdown-item">
+                                  <a href="#">Web Development <i class="fas fa-chevron-right"></i></a>
+                                  <div class="nested-dropdown">
+                                      <a href="#">Frontend</a>
+                                      <a href="#">Backend</a>
+                                      <a href="#">Full Stack</a>
+                                  </div>
+                              </div>
+                              <div class="sub-dropdown-item">
+                                  <a href="#">App Development <i class="fas fa-chevron-right"></i></a>
+                                  <div class="nested-dropdown">
+                                      <a href="#">Android</a>
+                                      <a href="#">iOS</a>
+                                      <a href="#">Cross-Platform</a>
+                                  </div>
+                              </div>
+                              <div class="sub-dropdown-item">
+                                  <a href="#">Software Engineering <i class="fas fa-chevron-right"></i></a>
+                                  <div class="nested-dropdown">
+                                      <a href="#">Testing</a>
+                                      <a href="#">Algorithms</a>
+                                      <a href="#">Data Structures</a>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <div class="dropdown-item">
+                          Business <i class="fas fa-chevron-right"></i>
+                          <div class="sub-dropdown">
+                              <div class="sub-dropdown-item">
+                                  <a href="#">Entrepreneurship <i class="fas fa-chevron-right"></i></a>
+                                  <div class="nested-dropdown">
+                                      <a href="#">Startups</a>
+                                      <a href="#">Investment</a>
+                                  </div>
+                              </div>
+                              <a href="#">Management</a>
+                              <a href="#">Marketing</a>
+                          </div>
+                      </div>
+                      
+                      <div class="dropdown-item">
+                          Finance & Accounting <i class="fas fa-chevron-right"></i>
+                          <div class="sub-dropdown">
+                              <div class="sub-dropdown-item">
+                                  <a href="#">Investing <i class="fas fa-chevron-right"></i></a>
+                                  <div class="nested-dropdown">
+                                      <a href="#">Stock Market</a>
+                                      <a href="#">Crypto</a>
+                                  </div>
+                              </div>
+                              <a href="#">Financial Analysis</a>
+                              <a href="#">Taxation</a>
+                          </div>
+                      </div>
+                      
+                      <div class="dropdown-item">
+                          IT & Software <i class="fas fa-chevron-right"></i>
+                          <div class="sub-dropdown">
+                              <a href="#">Networking</a>
+                              <a href="#">Cyber Security</a>
+                              <a href="#">Cloud Computing</a>
+                          </div>
+                      </div>
+                      
+                      <div class="dropdown-item">
+                          Marketing <i class="fas fa-chevron-right"></i>
+                          <div class="sub-dropdown">
+                              <a href="#">SEO</a>
+                              <a href="#">Social Media</a>
+                              <a href="#">Content Marketing</a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- Search Bar -->
+          <div class="search-container">
+              <div class="search-input-wrapper">
+                  <i class="fas fa-search search-icon"></i>
+                  <input type="text" class="search-input" placeholder="Search for anything">
+              </div>
+          </div>
+          
+          <!-- Mobile Toggle Button -->
+          <button class="mobile-toggle" aria-label="Toggle menu">
+              <i class="fas fa-bars"></i>
+          </button>
+          
+          <!-- Desktop Nav Links -->
+          <div class="nav-links">
+              <a href="Plans.html" class="nav-linkk">Plans & Pricing</a>
+              <a href="Udemy-Business.html" class="nav-linkk">Udemy Business</a>
+              <a href="" class="nav-link">Teach on Udemy</a>
+              <a href="#" class="nav-link">
+                  <i class="fas fa-shopping-cart"></i>
+              </a>
+              
+              <!-- Auth Buttons -->
+              <a href="Login.html" class="btn btn-outline">Log in</a>
+              <a href="Sign.html" class="btn btn-primary">Sign up</a>
+              
+              <!-- Language Selector -->
+              <div class="language-selector">
+                  <button class="language-btn">
+                      <i class="fas fa-globe"></i>
+                  </button>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Mobile Menu (hidden by default) -->
+      <div class="mobile-menu">
+          <!-- Mobile Search -->
+          <div class="mobile-search">
+              <div class="search-input-wrapper">
+                  <i class="fas fa-search search-icon"></i>
+                  <input type="text" class="search-input" placeholder="Search for anything">
+              </div>
+          </div>
+          
+          <!-- Mobile Nav Links -->
+          <div class="mobile-nav-links">
+              <a href="Login.html" class="mobile-nav-link">Log in</a>
+              <a href="Sign.html" class="mobile-nav-link">Sign up</a>
+              <a href="Plans.html" class="mobile-nav-link">Plans & Pricing</a>
+              <a href="Udemy-Business.html" class="mobile-nav-link">Udemy Business</a>
+              <a href="#" class="mobile-nav-link">Teach on Udemy</a>
+              <a href="#" class="mobile-nav-link">Shopping Cart</a>
+          </div>
+      </div>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+  <div class="flex items-center justify-center min-h-screen bg-gray-50">
+    <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-16 pt-20" >
+      <div class="mb-6 md:mb-0 md:mr-6">
+        <img alt="Illustration of a person interacting with various icons and shapes" class="w-80 h-80" height="400"
+          src="https://storage.googleapis.com/a1aa/image/FPgEs_f6PDBCb0wH8hts29Apl51vgCcbsK6Tred5oVM.jpg" width="400" />
+      </div>
+      <div class="w-full max-w-sm">
+        <h2 class="text-2xl font-bold mb-4">Sign up with email</h2>
+        <form class="space-y-4">
+          <div class="flex items-center">
+            <input class="mr-2" id="offers" type="checkbox" />
+            <label class="text-sm" for="offers">
+              Send me special offers, personalized recommendations, and learning
+              tips.
+            </label>
+          </div>
+          <div>
+            <input class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+              placeholder="Full name" type="text" />
+          </div>
+          <div>
+            <input class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+              placeholder="Email" type="email" />
+          </div>
+          <div>
+            <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700" type="submit">
+              Continue with email
+            </button>
+          </div>
+        </form>
+        <div class="text-center my-4">
+          <span class="text-sm text-gray-500"> Other sign up options </span>
+        </div>
+        <div class="flex justify-center space-x-4">
+          <button class="bg-white border border-gray-300 rounded-lg p-2">
+            <img alt="Google logo" class="w-6 h-6" height="24"
+              src="https://storage.googleapis.com/a1aa/image/gnhvVZ5j_s4SGpIKYb1PH4kjPROuYMm6hH5VrFJWHoM.jpg"
+              width="24" />
+          </button>
+          <button class="bg-white border border-gray-300 rounded-lg p-2">
+            <img alt="Facebook logo" class="w-6 h-6" height="24"
+              src="https://storage.googleapis.com/a1aa/image/vDu7w74dOAzs_a3RlntY3OaBWaR9np9vb3AMxmpCThI.jpg"
+              width="24" />
+          </button>
+        </div>
+        <div class="text-center mt-4 text-sm text-gray-500">
+          By signing up, you agree to our
+          <a class="text-purple-600" href="#"> Terms of Use </a>
+          and
+          <a class="text-purple-600" href="#"> Privacy Policy </a>
+          .
+        </div>
+        <div class="text-center mt-4 text-sm">
+          Already have an account?
+          <a class="text-purple-600" href="Login.html"> Log in </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  
+
+
+
+
+  
+
+</body>
+
+</html>
